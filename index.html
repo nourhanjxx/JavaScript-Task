@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Space Lab – JavaScript Missions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-dark">
+  <header class="topbar">
+    <h1>🚀 Space Lab</h1>
+    <button id="theme-toggle" class="btn">Toggle Theme</button>
+  </header>
+
+  <main class="grid">
+    <!-- EASY (1) Click Counter -->
+    <section class="card">
+      <h2>EASY 1 — Click Counter</h2>
+      <p>Click to increase the count.</p>
+      <div class="row">
+        <button id="click-btn" class="btn">+1</button>
+        <span id="click-count" class="pill">0</span>
+      </div>
+      <small>Goal: update #click-count every time the button is clicked.</small>
+    </section>
+
+    <!-- EASY (2) Theme Toggle -->
+    <section class="card">
+      <h2>EASY 2 — Theme Toggle</h2>
+      <p>Make the whole page switch between <code>.theme-dark</code> and <code>.theme-light</code>.</p>
+      <small>Goal: clicking “Toggle Theme” should add/remove <code>.theme-light</code> on &lt;body&gt;.</small>
+    </section>
+
+    <!-- EASY (3) Live Character Counter -->
+    <section class="card">
+      <h2>EASY 3 — Live Character Counter</h2>
+      <label for="note">Type a note:</label>
+      <input id="note" class="input" placeholder="Hello galaxy..." />
+      <div class="hint"><span id="char-count">0</span> characters</div>
+      <small>Goal: update #char-count as the user types in #note.</small>
+    </section>
+
+    <!-- MEDIUM (1) Email Validator -->
+    <section class="card">
+      <h2>MEDIUM 1 — Email Validator</h2>
+      <input id="email-input" class="input" placeholder="crew@spaceship.io" />
+      <button id="email-check" class="btn">Check</button>
+      <div id="email-result" class="hint"></div>
+      <small>Goal: basic validation + success/error message.</small>
+    </section>
+
+    <!-- MEDIUM (2) Planet Filter -->
+    <section class="card">
+      <h2>MEDIUM 2 — Planet Filter</h2>
+      <input id="planet-search" class="input" placeholder="Search planets…" />
+      <ul id="planet-list" class="list"></ul>
+      <small>Goal: show all planets; filter as you type.</small>
+    </section>
+
+    <!-- MEDIUM (3) Modal -->
+    <section class="card">
+      <h2>MEDIUM 3 — Help Modal</h2>
+      <button id="open-modal" class="btn">Open Help</button>
+      <dialog id="help-modal">
+        <form method="dialog">
+          <h3>🛰️ Mission Help</h3>
+          <p>Close with ESC key, clicking the ×, or outside the modal.</p>
+          <button id="close-modal" class="btn btn-ghost">×</button>
+        </form>
+      </dialog>
+      <small>Goal: open/close modal with button, backdrop click & Escape key.</small>
+    </section>
+
+    <!-- HARD (1) Stopwatch -->
+    <section class="card">
+      <h2>HARD 1 — Stopwatch</h2>
+      <div id="timer-display" class="timer">00:00.0</div>
+      <div class="row">
+        <button id="start-timer" class="btn">Start</button>
+        <button id="pause-timer" class="btn">Pause</button>
+        <button id="reset-timer" class="btn">Reset</button>
+      </div>
+      <small>Goal: implement a tenth-second stopwatch.</small>
+    </section>
+
+    <!-- HARD (2) Drag & Drop Kanban -->
+    <section class="card">
+      <h2>HARD 2 — Mini Kanban (Drag & Drop)</h2>
+      <div class="kanban">
+        <div class="col" id="col-backlog">
+          <h3>Backlog</h3>
+          <div class="cardlet" draggable="true">Fix airlock</div>
+          <div class="cardlet" draggable="true">Calibrate sensors</div>
+        </div>
+        <div class="col" id="col-done">
+          <h3>Done</h3>
+        </div>
+      </div>
+      <small>Goal: drag items between columns with HTML5 DnD.</small>
+    </section>
+
+    <!-- HARD (3) Persist Settings -->
+    <section class="card">
+      <h2>HARD 3 — Save Preferences</h2>
+      <p>Remember the selected theme and click count across page reloads.</p>
+      <small>Goal: use <code>localStorage</code> to persist values.</small>
+    </section>
+
+    <!-- IMPOSSIBLE (1) Tiny Template Engine -->
+    <section class="card">
+      <h2>IMPOSSIBLE 1 — Tiny Template Engine</h2>
+      <textarea id="tmpl" class="input input-multiline" rows="4">
+Hello {{name}} from {{planet}}! Today is {{day}}.
+      </textarea>
+      <textarea id="data" class="input input-multiline" rows="4">
+{ "name": "Nova", "planet": "Kepler-452b", "day": "Stardate 4512.5" }
+      </textarea>
+      <button id="render-btn" class="btn">Render</button>
+      <pre id="render-out" class="console"></pre>
+      <small>Goal: implement <code>render(template, data)</code> → replace <code>{{keys}}</code>.</small>
+    </section>
+
+    <!-- IMPOSSIBLE (2) Particle/Confetti Reactions -->
+    <section class="card">
+      <h2>IMPOSSIBLE 2 — Emoji Reaction Particles</h2>
+      <button id="react-btn" class="btn">React ✨</button>
+      <canvas id="confetti" width="320" height="180"></canvas>
+      <small>Goal: emit and animate particles with <code>requestAnimationFrame</code>.</small>
+    </section>
+
+    <!-- IMPOSSIBLE (3) Grid Pathfinder Visualizer -->
+    <section class="card">
+      <h2>IMPOSSIBLE 3 — Pathfinder</h2>
+      <div class="controls">
+        <button id="grid-clear" class="btn">Clear</button>
+        <button id="grid-run" class="btn">Run Pathfinder</button>
+      </div>
+      <div id="grid" class="gridboard" aria-label="Click to toggle walls"></div>
+      <small>Goal: build a simple BFS/DFS path from top-left to bottom-right on a clickable grid.</small>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <button id="run-smoke" class="btn btn-ghost">Run Smoke Checks</button>
+    <span id="smoke-result" class="hint"></span>
+  </footer>
+
+  <script src="solutions.js"></script>
+</body>
+</html>
